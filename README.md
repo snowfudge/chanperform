@@ -21,6 +21,13 @@ identify, etc.) to help restore access.
 - Re-identifying with NickServ after reconnects  
 - Running arbitrary IRC commands to regain channel access
 
+## Requirements
+- ZNC compiled with the `modpython` module enabled
+
+## Installation
+1. Place the files into your ZNC `modules/` directory    
+2. Enable the module via webadmin
+
 ## Configuration
 Add your channels and commands in the ZNC web admin
 
