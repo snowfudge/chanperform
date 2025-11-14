@@ -1,0 +1,41 @@
+<? I18N znc-reperform ?>
+<? INC Header.tmpl ?>
+
+<style>
+.subsection { display: flex; align-items: top; margin: 0 0 10px; }
+.subsection .inputlabel { padding: 0; width: 150px; margin: 3px 5px 0 0; }
+.subsection .input > input { display: block; }
+.subsection .input > span { font-size: 12px; display: block; }
+</style>
+
+<form method="post" action="<? VAR URIPrefix TOP ?><? VAR ModPath TOP ?>edit?key=<? VAR configKey ?>">
+	<? INC _csrf_check.tmpl ?>
+	<div class="section">
+		<h3><? FORMAT "chanperform" ?></h3>
+
+		<p style="margin-bottom: 20px;">Enter the command to execute and specify which channels should be monitored.</p>
+
+		<div class="sectionbg">
+			<div class="sectionbody">
+				<div class="subsection full">
+				  <div class="inputlabel"><? FORMAT "Channels" ?></div>
+					<div class="input">
+						<input type="text" name="channels" value="<? VAR channels ?>" />
+						<span style="font-size: 12px;"><? FORMAT "e.g. #chan1,#chan2,#chan3" ?></span>
+					</div>
+			  </div>
+				<div class="subsection full">
+					<div class="inputlabel"><? FORMAT "Command" ?></div>
+					<div class="input">
+						<textarea type="text" name="command"><? VAR command ?></textarea>
+					</div>
+				</div>
+				<div class="subsection submitline">
+					<input type="hidden" name="time" value="<? VAR time ?>" />
+					<input type="submit" name="add" value="<? FORMAT "Save" ?>" />
+				</div>
+			</div>
+		</div>
+	</div>
+</form>
+<? INC Footer.tmpl ?>

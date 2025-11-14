@@ -1,0 +1,25 @@
+<? I18N znc-reperform ?>
+<? INC Header.tmpl ?>
+
+<pre><? VAR test ?></pre>
+<table class="data">
+  <thead>
+		<td>[<a class="module-button" href="<? VAR URIPrefix TOP ?><? VAR ModPath TOP?>add">Add</a>]</td>
+		<th>Channels</th>
+		<th>Command</th>
+	</thead>
+	<tbody>
+		<? LOOP AuthLoop ?>
+	  <tr>
+			<td>
+				[<a class="module-button" href="<? VAR URIPrefix TOP ?><? VAR ModPath TOP?>edit?key=<? VAR index ?>">Edit</a>]
+				[<a class="module-button" href="<? VAR URIPrefix TOP ?><? VAR ModPath TOP?>delete?key=<? VAR index ?>">Del</a>]
+			</td>
+			<td><pre><? VAR channels ?></pre></td>
+			<td><pre><? VAR command ?></pre></td>
+		</tr>
+		<? ENDLOOP ?>
+	</tbody>
+</table>
+
+<? INC Footer.tmpl ?>
